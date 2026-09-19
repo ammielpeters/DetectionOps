@@ -1,0 +1,13 @@
+{
+    "rule": "rules/windows/invalid_powershell.yml",
+    "yaml_syntax": "PASS",
+    "required_fields": "FAIL",
+    "metadata": "PASS",
+    "detection_structure": "FAIL",
+    "duplicate_id": "PASS",
+    "overall_result": "FAIL",
+    "errors": [
+        "Missing required fields: detection",
+        "Detection section must be a mapping."
+    ]
+}

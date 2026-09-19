@@ -1,0 +1,12 @@
+{
+    "rule": "rules/windows/bad_id_rule.yml",
+    "yaml_syntax": "PASS",
+    "required_fields": "PASS",
+    "metadata": "FAIL",
+    "detection_structure": "PASS",
+    "duplicate_id": "PASS",
+    "overall_result": "FAIL",
+    "errors": [
+        "Rule ID is not a valid UUID."
+    ]
+}

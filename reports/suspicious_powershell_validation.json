@@ -1,0 +1,10 @@
+{
+    "rule": "rules/windows/suspicious_powershell.yml",
+    "yaml_syntax": "PASS",
+    "required_fields": "PASS",
+    "metadata": "PASS",
+    "detection_structure": "PASS",
+    "duplicate_id": "PASS",
+    "overall_result": "PASS",
+    "errors": []
+}
