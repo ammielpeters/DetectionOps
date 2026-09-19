@@ -1,0 +1,22 @@
+{
+    "report_generated_at": "2026-09-19T16:54:39.592663+00:00",
+    "rule": "rules/windows/suspicious_powershell.yml",
+    "telemetry_source": "telemetry/parsed_events.csv",
+    "events_analyzed": 50,
+    "detection_matches": 1,
+    "result": "MATCH",
+    "matched_events": [
+        {
+            "timestamp": "2026-09-19 15:42:39.342",
+            "event_id": "1",
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command \"Write-Output 'DetectionOps telemetry test'\"",
+            "process_id": "1256",
+            "parent_image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parent_process_id": "12960",
+            "user": "DESKTOP-BC1B8J6\\ammie",
+            "hashes": "SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E",
+            "integrity_level": "High"
+        }
+    ]
+}

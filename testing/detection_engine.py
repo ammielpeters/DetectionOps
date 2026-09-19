@@ -1,11 +1,14 @@
 import csv
+import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
 
 
 TELEMETRY_FILE = Path("telemetry/parsed_events.csv")
+REPORTS_DIR = Path("reports")
 
 
 def load_rule(rule_path):
@@ -26,7 +29,8 @@ def load_telemetry():
 def matches_selection(event, selection):
     """
     Evaluate Sigma selection fields against one telemetry event.
-    Currently supports:
+
+    Supported operators:
         field
         field|endswith
         field|startswith
@@ -81,7 +85,9 @@ def evaluate_rule(rule, events):
     condition = detection.get("condition", "")
 
     if not condition:
-        raise ValueError("Sigma rule is missing a detection condition.")
+        raise ValueError(
+            "Sigma rule is missing a detection condition."
+        )
 
     selection_name = condition.strip()
 
@@ -100,6 +106,55 @@ def evaluate_rule(rule, events):
             matches.append(event)
 
     return matches
+
+
+def save_report(rule_path, events, matches):
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    rule_name = rule_path.stem
+
+    report_path = (
+        REPORTS_DIR /
+        f"{rule_name}_detection.json"
+    )
+
+    report = {
+        "report_generated_at": datetime.now(
+            timezone.utc
+        ).isoformat(),
+
+        "rule": str(rule_path),
+
+        "telemetry_source": str(
+            TELEMETRY_FILE
+        ),
+
+        "events_analyzed": len(events),
+
+        "detection_matches": len(matches),
+
+        "result": (
+            "MATCH"
+            if matches
+            else "NO_MATCH"
+        ),
+
+        "matched_events": matches,
+    }
+
+    with open(
+        report_path,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        json.dump(
+            report,
+            file,
+            indent=4
+        )
+
+    return report_path
 
 
 def main():
@@ -127,25 +182,50 @@ def main():
     rule = load_rule(rule_path)
     events = load_telemetry()
 
-    print(f"Telemetry events loaded: {len(events)}")
+    print(
+        f"Telemetry events loaded: {len(events)}"
+    )
 
-    matches = evaluate_rule(rule, events)
+    matches = evaluate_rule(
+        rule,
+        events
+    )
 
-    print(f"\nDetection matches: {len(matches)}")
+    print(
+        f"\nDetection matches: {len(matches)}"
+    )
 
     if matches:
         print("\nMATCHED EVENTS")
         print("-" * 60)
 
         for event in matches:
-            print(f"Timestamp: {event['timestamp']}")
-            print(f"Image: {event['image']}")
-            print(f"CommandLine: {event['command_line']}")
-            print(f"ParentImage: {event['parent_image']}")
+            print(
+                f"Timestamp: {event['timestamp']}"
+            )
+            print(
+                f"Image: {event['image']}"
+            )
+            print(
+                f"CommandLine: {event['command_line']}"
+            )
+            print(
+                f"ParentImage: {event['parent_image']}"
+            )
             print("-" * 60)
 
     else:
         print("\nNo matching events found.")
+
+    report_path = save_report(
+        rule_path,
+        events,
+        matches
+    )
+
+    print(
+        f"\nDetection report: {report_path}"
+    )
 
     print("\nDetection completed.")
 
