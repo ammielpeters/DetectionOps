@@ -1,5 +1,5 @@
 {
-    "report_generated_at": "2026-09-19T16:54:39.592663+00:00",
+    "report_generated_at": "2026-09-21T08:39:11.188502+00:00",
     "rule": "rules/windows/suspicious_powershell.yml",
     "telemetry_source": "telemetry/parsed_events.csv",
     "events_analyzed": 50,
