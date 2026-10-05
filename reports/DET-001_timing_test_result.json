@@ -1,0 +1,12 @@
+{
+    "test_id": "DET-001",
+    "test_name": "PowerShell Execution Detection Test",
+    "expected_detection": true,
+    "actual_detection": true,
+    "detection_matches": 2,
+    "events_analyzed": 21,
+    "result": "PASS",
+    "detection_start": "2026-09-21T16:18:08.437771+00:00",
+    "detection_end": "2026-09-21T16:18:08.501527+00:00",
+    "processing_time_ms": 63.756
+}

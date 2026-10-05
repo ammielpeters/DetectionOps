@@ -1,0 +1,33 @@
+{
+    "project": "DetectionOps",
+    "analysis": "MITRE ATT&CK Rule Coverage",
+    "rules_analyzed": 3,
+    "unique_attack_techniques": 1,
+    "techniques": [
+        "T1059.001"
+    ],
+    "rule_coverage": [
+        {
+            "rule": "rules/windows/bad_id_rule.yml",
+            "title": "Bad ID Test Rule",
+            "status": "experimental",
+            "techniques": [
+                "T1059.001"
+            ]
+        },
+        {
+            "rule": "rules/windows/invalid_powershell.yml",
+            "title": "Invalid PowerShell Rule",
+            "status": "experimental",
+            "techniques": []
+        },
+        {
+            "rule": "rules/windows/suspicious_powershell.yml",
+            "title": "Suspicious PowerShell Execution",
+            "status": "experimental",
+            "techniques": [
+                "T1059.001"
+            ]
+        }
+    ]
+}

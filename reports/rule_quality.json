@@ -1,0 +1,60 @@
+{
+    "rules_analyzed": 3,
+    "results": [
+        {
+            "rule": "rules/windows/bad_id_rule.yml",
+            "title": "Bad ID Test Rule",
+            "score": 10,
+            "maximum_score": 10,
+            "quality": "HIGH",
+            "strengths": [
+                "All required Sigma metadata fields are present.",
+                "Rule contains a meaningful description.",
+                "Detection logic contains a selection and condition.",
+                "False-positive guidance is documented.",
+                "Valid severity level is defined.",
+                "MITRE ATT&CK mapping is present.",
+                "Rule author is defined.",
+                "Valid rule lifecycle status is defined."
+            ],
+            "issues": []
+        },
+        {
+            "rule": "rules/windows/invalid_powershell.yml",
+            "title": "Invalid PowerShell Rule",
+            "score": 4,
+            "maximum_score": 10,
+            "quality": "LOW",
+            "strengths": [
+                "Rule contains a meaningful description.",
+                "Valid severity level is defined.",
+                "Rule author is defined.",
+                "Valid rule lifecycle status is defined."
+            ],
+            "issues": [
+                "Missing fields: detection",
+                "Detection section is missing or invalid.",
+                "False-positive guidance is missing.",
+                "No MITRE ATT&CK mapping found."
+            ]
+        },
+        {
+            "rule": "rules/windows/suspicious_powershell.yml",
+            "title": "Suspicious PowerShell Execution",
+            "score": 10,
+            "maximum_score": 10,
+            "quality": "HIGH",
+            "strengths": [
+                "All required Sigma metadata fields are present.",
+                "Rule contains a meaningful description.",
+                "Detection logic contains a selection and condition.",
+                "False-positive guidance is documented.",
+                "Valid severity level is defined.",
+                "MITRE ATT&CK mapping is present.",
+                "Rule author is defined.",
+                "Valid rule lifecycle status is defined."
+            ],
+            "issues": []
+        }
+    ]
+}

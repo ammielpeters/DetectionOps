@@ -1,0 +1,32 @@
+test_id: DET-003
+
+name: PowerShell Get-Date Detection Test
+
+description: >
+  Controlled test to verify that DetectionOps detects
+  PowerShell execution when the PowerShell command performs
+  a standard system query.
+
+attack_technique:
+  id: T1059.001
+  name: PowerShell
+
+platform:
+  operating_system: Windows
+
+expected_telemetry:
+  source: Sysmon
+  event_id: 1
+  event_type: Process Create
+
+expected_behavior:
+  image_endswith: powershell.exe
+
+detection_rule:
+  path: rules/windows/suspicious_powershell.yml
+
+ground_truth:
+  attack_executed: false
+  expected_detection: true
+
+status: planned

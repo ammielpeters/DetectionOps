@@ -1,0 +1,16 @@
+{
+    "rule": "rules/windows/suspicious_powershell.yml",
+    "title": "Suspicious PowerShell Execution",
+    "condition": "selection",
+    "translations": {
+        "elastic": [
+            "image:*\\powershell.exe"
+        ],
+        "splunk": [
+            "Image=\"*\\powershell.exe\""
+        ],
+        "sentinel_kql": [
+            "Image endswith \"\\powershell.exe\""
+        ]
+    }
+}

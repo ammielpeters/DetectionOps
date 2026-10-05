@@ -1,0 +1,9 @@
+{
+    "report_generated_at": "2026-09-22T08:28:44.203104+00:00",
+    "rule": "rules/windows/suspicious_powershell.yml",
+    "telemetry_source": "telemetry/phase5_negative_parsed_events.csv",
+    "events_analyzed": 2,
+    "detection_matches": 0,
+    "result": "NO_MATCH",
+    "matched_events": []
+}

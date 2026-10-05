@@ -1,0 +1,32 @@
+test_id: DET-001
+
+name: PowerShell Execution Detection Test
+
+description: >
+  Controlled test to verify that DetectionOps can detect
+  PowerShell process creation using the associated Sigma rule.
+
+attack_technique:
+  id: T1059.001
+  name: PowerShell
+
+platform:
+  operating_system: Windows
+
+expected_telemetry:
+  source: Sysmon
+  event_id: 1
+  event_type: Process Create
+
+expected_behavior:
+  image_endswith: powershell.exe
+
+detection_rule:
+  path: rules/windows/suspicious_powershell.yml
+
+ground_truth:
+  attack_executed: false
+  expected_detection: true
+  execution_time: "2026-09-21 09:21:50.000"
+
+status: planned

@@ -1,0 +1,34 @@
+{
+    "report_generated_at": "2026-09-21T09:40:27.963179+00:00",
+    "rule": "rules/windows/suspicious_powershell.yml",
+    "telemetry_source": "telemetry/phase4_parsed_events.csv",
+    "events_analyzed": 21,
+    "detection_matches": 2,
+    "result": "MATCH",
+    "matched_events": [
+        {
+            "timestamp": "2026-09-21 09:21:50.947",
+            "event_id": "1",
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command \"Write-Output 'DetectionOps_PHASE4_TEST'\" \\",
+            "process_id": "22020",
+            "parent_image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parent_process_id": "20452",
+            "user": "DESKTOP-BC1B8J6\\ammie",
+            "hashes": "SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E",
+            "integrity_level": "High"
+        },
+        {
+            "timestamp": "2026-09-21 09:22:00.243",
+            "event_id": "1",
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command \"Write-Output 'DetectionOps_PHASE4_TEST'\"",
+            "process_id": "11884",
+            "parent_image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parent_process_id": "20452",
+            "user": "DESKTOP-BC1B8J6\\ammie",
+            "hashes": "SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E",
+            "integrity_level": "High"
+        }
+    ]
+}

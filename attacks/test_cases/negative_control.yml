@@ -1,0 +1,32 @@
+test_id: DET-002
+
+name: Negative Control - Non-PowerShell Process
+
+description: >
+  Controlled negative test to verify that the PowerShell
+  detection rule does not trigger on a normal non-PowerShell
+  process creation event.
+
+attack_technique:
+  id: NONE
+  name: None
+
+platform:
+  operating_system: Windows
+
+expected_telemetry:
+  source: Sysmon
+  event_id: 1
+  event_type: Process Create
+
+expected_behavior:
+  image_endswith: notepad.exe
+
+detection_rule:
+  path: rules/windows/suspicious_powershell.yml
+
+ground_truth:
+  attack_executed: false
+  expected_detection: false
+
+status: planned

@@ -1,0 +1,2 @@
+timestamp,event_id,image,command_line,process_id,parent_image,parent_process_id,user,hashes,integrity_level
+2026-09-22 08:35:05.254,1,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,"""C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe"" -NoProfile -Command Get-Date",9824,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,17392,DESKTOP-BC1B8J6\ammie,SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E,High
