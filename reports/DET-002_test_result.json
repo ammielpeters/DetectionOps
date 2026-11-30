@@ -1,0 +1,11 @@
+{
+    "test_id": "DET-002",
+    "test_name": "Negative Control - Non-PowerShell Process",
+    "expected_detection": false,
+    "actual_detection": false,
+    "events_analyzed": 1,
+    "detection_matches": 0,
+    "result": "PASS",
+    "telemetry_source": "synthetic_test_fixture",
+    "event_filter": "notepad.exe"
+}

@@ -3,7 +3,9 @@
     "test_name": "PowerShell Execution Detection Test",
     "expected_detection": true,
     "actual_detection": true,
-    "detection_matches": 2,
-    "events_analyzed": 21,
-    "result": "PASS"
+    "events_analyzed": 1,
+    "detection_matches": 1,
+    "result": "PASS",
+    "telemetry_source": "telemetry/parsed_events.csv",
+    "event_filter": "powershell.exe"
 }

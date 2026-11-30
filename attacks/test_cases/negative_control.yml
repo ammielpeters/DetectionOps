@@ -1,5 +1,5 @@
 test_id: DET-002
-
+test_fixture: attacks/fixtures/notepad_negative_event.json
 name: Negative Control - Non-PowerShell Process
 
 description: >

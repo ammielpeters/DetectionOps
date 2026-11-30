@@ -1,0 +1,11 @@
+{
+    "test_id": "DET-003",
+    "test_name": "PowerShell Get-Date Detection Test",
+    "expected_detection": true,
+    "actual_detection": true,
+    "events_analyzed": 1,
+    "detection_matches": 1,
+    "result": "PASS",
+    "telemetry_source": "telemetry/parsed_events.csv",
+    "event_filter": "powershell.exe"
+}

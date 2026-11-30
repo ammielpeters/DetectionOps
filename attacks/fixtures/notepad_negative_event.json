@@ -1,0 +1,13 @@
+
+{
+  "source": "synthetic_test_fixture",
+  "event_id": "1",
+  "image": "C:\\Windows\\System32\\notepad.exe",
+  "command_line": "C:\\Windows\\System32\\notepad.exe",
+  "process_id": "4242",
+  "parent_image": "C:\\Windows\\explorer.exe",
+  "parent_process_id": "1000",
+  "user": "TEST\\DetectionOps",
+  "hashes": "",
+  "integrity_level": "Medium"
+}

@@ -1,3 +1,23 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Backup files
+*.bak
+*_backup.*
+*~
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Python and editor files
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+validator/reports/

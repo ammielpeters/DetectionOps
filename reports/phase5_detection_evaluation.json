@@ -1,38 +1,55 @@
 {
     "project": "DetectionOps",
     "evaluation_stage": "Detection Quality Evaluation",
-    "tests_evaluated": 3,
+    "tests_evaluated": 4,
     "test_results": [
         {
             "test_id": "DET-001",
             "test_name": "PowerShell Execution Detection Test",
             "expected_detection": true,
             "actual_detection": true,
-            "detection_matches": 2,
-            "events_analyzed": 21,
-            "classification": "TP"
+            "events_analyzed": 1,
+            "detection_matches": 1,
+            "classification": "TP",
+            "result": "PASS",
+            "telemetry_source": "telemetry/parsed_events.csv"
         },
         {
             "test_id": "DET-002",
-            "test_name": "Negative Control Non-PowerShell Process",
+            "test_name": "Negative Control - Non-PowerShell Process",
             "expected_detection": false,
             "actual_detection": false,
+            "events_analyzed": 1,
             "detection_matches": 0,
-            "events_analyzed": 2,
-            "classification": "TN"
+            "classification": "TN",
+            "result": "PASS",
+            "telemetry_source": "synthetic_test_fixture"
         },
         {
             "test_id": "DET-003",
             "test_name": "PowerShell Get-Date Detection Test",
             "expected_detection": true,
             "actual_detection": true,
-            "detection_matches": 1,
             "events_analyzed": 1,
-            "classification": "TP"
+            "detection_matches": 1,
+            "classification": "TP",
+            "result": "PASS",
+            "telemetry_source": "telemetry/parsed_events.csv"
+        },
+        {
+            "test_id": "DET-004",
+            "test_name": "PowerShell Execution Detection Test",
+            "expected_detection": true,
+            "actual_detection": true,
+            "events_analyzed": 1,
+            "detection_matches": 1,
+            "classification": "TP",
+            "result": "PASS",
+            "telemetry_source": "telemetry/parsed_events.csv"
         }
     ],
     "confusion_matrix": {
-        "TP": 2,
+        "TP": 3,
         "FP": 0,
         "TN": 1,
         "FN": 0
@@ -46,6 +63,7 @@
         "available": true,
         "processing_time_ms": 63.756,
         "detection_start": "2026-09-21T16:18:08.437771+00:00",
-        "detection_end": "2026-09-21T16:18:08.501527+00:00"
+        "detection_end": "2026-09-21T16:18:08.501527+00:00",
+        "measurement_note": "Previously recorded timing measurement; not re-measured during this evaluation run."
     }
 }
